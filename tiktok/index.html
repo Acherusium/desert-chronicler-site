@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connect TikTok · The Desert Chronicler</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <h1>Connect TikTok</h1>
+  <div id="ok" hidden>
+    <p>TikTok sent you back. To finish connecting, copy this address and paste it into the
+    <strong>TikTok</strong> tab of the Channel page in your dashboard:</p>
+    <span class="url" id="url"></span>
+    <button id="copy" type="button">Copy address</button><span class="ok" id="copied" hidden>Copied</span>
+    <p class="sub" style="margin-top:1.5rem">The address holds a one-time code that expires in a few minutes. Don't share it.</p>
+  </div>
+  <div id="err" hidden>
+    <p class="err">TikTok didn't grant access: <span id="why"></span></p>
+    <p>Go back to the dashboard and click Connect again.</p>
+  </div>
+  <div id="none" hidden>
+    <p>This page is where TikTok sends you after you allow The Desert Chronicler's publishing tool
+    to connect. Start from the Channel page in the dashboard.</p>
+  </div>
+  <nav><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a></nav>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const show = (id) => { document.getElementById(id).hidden = false; };
+  if (q.get("code")) {
+    document.getElementById("url").textContent = location.href;
+    show("ok");
+    document.getElementById("copy").onclick = async () => {
+      await navigator.clipboard.writeText(location.href);
+      document.getElementById("copied").hidden = false;
+    };
+  } else if (q.get("error")) {
+    document.getElementById("why").textContent = q.get("error_description") || q.get("error");
+    show("err");
+  } else {
+    show("none");
+  }
+</script>
+</body>
+</html>

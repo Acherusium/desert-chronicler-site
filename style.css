@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; --ink: #2a1d12; --paper: #f4ead6; --accent: #8a4b1c; --muted: #6b5844; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e9dcc0; --paper: #17110b; --accent: #d9a066; --muted: #a8977f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 Georgia, "Times New Roman", serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; letter-spacing: .01em; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+.sub { color: var(--muted); margin: 0 0 2rem; font-style: italic; }
+a { color: var(--accent); }
+nav { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); font-size: .9rem; color: var(--muted); }
+nav a { margin-right: 1rem; }
+code, .url { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.url { display: block; word-break: break-all; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, var(--muted) 15%, transparent); }
+button { font: inherit; font-size: 1rem; padding: .55rem 1.2rem; border-radius: .5rem; border: 0; background: var(--accent); color: var(--paper); cursor: pointer; margin-top: .75rem; }
+.ok { color: var(--accent); margin-left: .75rem; }
+.err { color: #c0392b; }
